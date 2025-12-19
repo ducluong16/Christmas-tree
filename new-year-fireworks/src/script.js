@@ -19,14 +19,11 @@ document.addEventListener("DOMContentLoaded", () => {
       triggerChristmasCelebration();
     });
 
-  // Add jingle bells sound effect on click (optional)
-  let clickCount = 0;
-  document.addEventListener('click', () => {
-    clickCount++;
-    if (clickCount % 5 === 0) {
-      console.log("🔔 Jingle Bells! 🔔");
-    }
-  });
+  // Setup greeting card controls
+  setupGreetingCard();
+  
+  // Setup present click handlers
+  setupPresentClicks();
 });
 
 function triggerChristmasCelebration() {
@@ -70,4 +67,51 @@ function triggerChristmasCelebration() {
     celebration.style.animation = 'celebration-pop 2s ease-out reverse';
     setTimeout(() => celebration.remove(), 2000);
   }, 5000);
+}
+
+// Greeting Card Functions
+function openGreetingCard() {
+  const overlay = document.getElementById('greetingCardOverlay');
+  if (overlay) {
+    overlay.classList.add('active');
+  }
+}
+
+function closeGreetingCard() {
+  const overlay = document.getElementById('greetingCardOverlay');
+  const card = document.getElementById('greetingCard');
+  if (overlay && card) {
+    card.style.animation = 'card-close 0.5s ease-out forwards';
+    setTimeout(() => {
+      overlay.classList.remove('active');
+      card.style.animation = '';
+    }, 500);
+  }
+}
+
+function setupGreetingCard() {
+  const closeBtn = document.getElementById('cardClose');
+  const overlay = document.getElementById('greetingCardOverlay');
+  
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeGreetingCard);
+  }
+  
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) {
+        closeGreetingCard();
+      }
+    });
+  }
+}
+
+function setupPresentClicks() {
+  const presents = document.querySelectorAll('.present');
+  presents.forEach(present => {
+    present.style.cursor = 'pointer';
+    present.addEventListener('click', function() {
+      openGreetingCard();
+    });
+  });
 }

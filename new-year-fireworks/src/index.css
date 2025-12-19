@@ -525,3 +525,230 @@ body::after {
   z-index: 8;
   pointer-events: none;
 }
+
+/* Greeting Card Modal */
+.greeting-card-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 2000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.greeting-card-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.greeting-card {
+  position: relative;
+  width: 700px;
+  height: 500px;
+  background: linear-gradient(135deg, #8b0000 0%, #c41e3a 100%);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  transform: scale(0) rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.greeting-card-overlay.active .greeting-card {
+  transform: scale(1) rotateY(0deg);
+  animation: card-open 0.8s ease-out forwards;
+}
+
+@keyframes card-open {
+  0% {
+    transform: scale(0.5) rotateY(-180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotateY(-90deg);
+  }
+  100% {
+    transform: scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes card-close {
+  0% {
+    transform: scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.5) rotateY(180deg);
+    opacity: 0;
+  }
+}
+
+.card-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.card-close:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: rotate(90deg);
+}
+
+.card-front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+  opacity: 0;
+  animation: fade-in 0.5s ease 0.3s forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card-decoration {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: decoration-pulse 2s ease-in-out infinite;
+}
+
+@keyframes decoration-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.card-title {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 3.5rem;
+  color: #ffd700;
+  text-shadow: 
+    0 0 10px rgba(255, 215, 0, 0.8),
+    0 0 20px rgba(255, 215, 0, 0.6),
+    0 0 30px rgba(255, 215, 0, 0.4);
+  margin: 20px 0;
+  animation: title-glow 2s ease-in-out infinite;
+}
+
+@keyframes title-glow {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px rgba(255, 215, 0, 0.8),
+      0 0 20px rgba(255, 215, 0, 0.6),
+      0 0 30px rgba(255, 215, 0, 0.4);
+  }
+  50% {
+    text-shadow: 
+      0 0 20px rgba(255, 215, 0, 1),
+      0 0 30px rgba(255, 215, 0, 0.8),
+      0 0 40px rgba(255, 215, 0, 0.6);
+  }
+}
+
+.card-decoration-bottom {
+  font-size: 2rem;
+  margin-top: 20px;
+}
+
+.card-inside {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  border-radius: 20px;
+  overflow: hidden;
+  opacity: 0;
+  animation: fade-in 0.5s ease 0.5s forwards;
+}
+
+.card-left {
+  width: 30%;
+  background: linear-gradient(135deg, #0d7345 0%, #0a5f38 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 30px;
+}
+
+.card-ornament {
+  font-size: 3.5rem;
+  animation: ornament-spin 3s ease-in-out infinite;
+}
+
+.card-ornament:nth-child(1) { animation-delay: 0s; }
+.card-ornament:nth-child(2) { animation-delay: 1s; }
+.card-ornament:nth-child(3) { animation-delay: 2s; }
+
+@keyframes ornament-spin {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+}
+
+.card-right {
+  width: 70%;
+  background: linear-gradient(135deg, #fff9e6 0%, #ffe6cc 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+}
+
+.card-message {
+  text-align: center;
+  color: #2d1f1f;
+}
+
+.card-message h3 {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 2.5rem;
+  color: #c41e3a;
+  margin-bottom: 25px;
+  animation: message-bounce 2s ease-in-out infinite;
+}
+
+@keyframes message-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.card-message p {
+  font-family: 'Satisfy', cursive;
+  font-size: 1.3rem;
+  line-height: 2;
+  margin: 15px 0;
+  color: #4a3232;
+}
+
+.card-message .signature {
+  margin-top: 30px;
+  font-size: 1.5rem;
+  color: #c41e3a;
+  font-weight: bold;
+}
