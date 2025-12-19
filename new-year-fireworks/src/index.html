@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Merry Christmas 2025!</title>
+    <link rel="icon" href="./static/favicon.ico" />
+    <link rel="apple-touch-icon" href="./static/apple-touch-icon.png" />
+    <link rel="manifest" href="./static/site.webmanifest" />
+    <meta name="theme-color" content="#0a4d3c" />
+    <link rel="stylesheet" type="text/css" href="./index.css" />
+    <link rel="stylesheet" href="css/flipdown.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Satisfy&display=swap" rel="stylesheet" />
+    <script src="js/flipdown.js"></script>
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <!-- Snowfall Background -->
+    <div class="snowflakes" aria-hidden="true">
+      <script>
+        for (let i = 0; i < 150; i++) {
+          const size = Math.random() * 10 + 5;
+          const left = Math.random() * 100;
+          const delay = Math.random() * 10;
+          const duration = Math.random() * 10 + 10;
+          const opacity = Math.random() * 0.6 + 0.4;
+          document.write(`<div class="snowflake" style="left: ${left}%; font-size: ${size}px; animation-delay: ${delay}s; animation-duration: ${duration}s; opacity: ${opacity};">❄</div>`);
+        }
+      </script>
+    </div>
+
+    <!-- Aurora Borealis -->
+    <div class="aurora">
+      <div class="aurora-layer aurora-1"></div>
+      <div class="aurora-layer aurora-2"></div>
+      <div class="aurora-layer aurora-3"></div>
+    </div>
+
+    <!-- Main Title -->
+    <div class="title-container">
+      <h1 class="main-title">🎄 Merry Christmas 🎄</h1>
+      <p class="subtitle">Season's Greetings & Warm Wishes</p>
+    </div>
+
+    <!-- Countdown Timer -->
+    <div id="flipdown" class="flipdown"></div>
+
+    <!-- Santa Sleigh with Reindeer -->
+    <div class="santa-sleigh">
+      <div class="reindeer">
+        <div class="reindeer-body">🦌</div>
+      </div>
+      <div class="sleigh">
+        <div class="sleigh-body">🛷</div>
+        <div class="santa">🎅</div>
+      </div>
+    </div>
+
+
+
+    <!-- Christmas Tree -->
+    <div class="tree-container">
+      <div class="christmas-tree">
+        <img src="./static/christmas-tree.png" alt="Christmas Tree" class="tree-image">
+        
+        <!-- Tree Lights Animation -->
+        <div class="tree-lights">
+          <script>
+            for (let i = 0; i < 40; i++) {
+              const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff6b6b', '#ffd700'];
+              const color = colors[Math.floor(Math.random() * colors.length)];
+              const top = 10 + Math.random() * 75;
+              const left = 25 + Math.random() * 50;
+              const delay = Math.random() * 2;
+              document.write(`<div class="light" style="top: ${top}%; left: ${left}%; background: ${color}; animation-delay: ${delay}s;"></div>`);
+            }
+          </script>
+        </div>
+      </div>
+    </div>
+
+    <!-- Presents -->
+    <div class="presents">
+      <div class="present present1">
+        <div class="present-box"></div>
+        <div class="present-ribbon"></div>
+        <div class="present-bow">🎀</div>
+      </div>
+      <div class="present present2">
+        <div class="present-box"></div>
+        <div class="present-ribbon"></div>
+        <div class="present-bow">🎀</div>
+      </div>
+      <div class="present present3">
+        <div class="present-box"></div>
+        <div class="present-ribbon"></div>
+        <div class="present-bow">🎀</div>
+      </div>
+      <div class="present present4">
+        <div class="present-box"></div>
+        <div class="present-ribbon"></div>
+        <div class="present-bow">🎀</div>
+      </div>
+    </div>
+
+
+
+
+
+    <!-- Message -->
+    <div class="message-container">
+      <p class="celebration-message">✨ Wishing You Joy, Peace & Love This Christmas! ✨</p>
+    </div>
+
+    <!-- Twinkling Stars -->
+    <div class="stars-container">
+      <script>
+        for (let i = 0; i < 50; i++) {
+          const top = Math.random() * 60;
+          const left = Math.random() * 100;
+          const delay = Math.random() * 3;
+          const duration = 2 + Math.random() * 2;
+          document.write(`<div class="star" style="top: ${top}%; left: ${left}%; animation-delay: ${delay}s; animation-duration: ${duration}s;">✨</div>`);
+        }
+      </script>
+    </div>
+
+    <!-- Wreaths -->
+    <div class="wreath wreath-left">🎄</div>
+    <div class="wreath wreath-right">🎄</div>
+
+  </body>
+</html>

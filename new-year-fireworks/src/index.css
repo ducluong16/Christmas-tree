@@ -1,0 +1,527 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Mountains of Christmas', cursive;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a1929 0%, #1a3a52 50%, #2d5f7f 100%);
+  color: #fff;
+  position: relative;
+}
+
+/* Snowfall Animation */
+.snowflakes {
+  position: fixed;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: #fff;
+  user-select: none;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 5px #fff;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+/* Aurora Borealis Effect */
+.aurora {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+.aurora-layer {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  filter: blur(40px);
+  animation: aurora-flow 20s ease-in-out infinite;
+}
+
+.aurora-1 {
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 255, 136, 0.3), transparent 50%);
+  animation-delay: 0s;
+}
+
+.aurora-2 {
+  background: radial-gradient(ellipse at 30% 60%, rgba(138, 43, 226, 0.3), transparent 50%);
+  animation-delay: 7s;
+}
+
+.aurora-3 {
+  background: radial-gradient(ellipse at 70% 40%, rgba(0, 191, 255, 0.3), transparent 50%);
+  animation-delay: 14s;
+}
+
+@keyframes aurora-flow {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(0) translateY(-20px);
+  }
+}
+
+/* Title Styling */
+.title-container {
+  position: fixed;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 50;
+}
+
+.main-title {
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 
+    0 0 10px #ff0000,
+    0 0 20px #00ff00,
+    0 0 30px #ffd700,
+    0 0 40px #ff0000,
+    2px 2px 10px rgba(0, 0, 0, 0.8);
+  animation: christmas-glow 2s ease-in-out infinite alternate;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-family: 'Satisfy', cursive;
+  font-size: 2rem;
+  color: #ffd700;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+  animation: subtitle-float 3s ease-in-out infinite;
+}
+
+@keyframes christmas-glow {
+  0% {
+    text-shadow: 
+      0 0 10px #ff0000,
+      0 0 20px #00ff00,
+      0 0 30px #ffd700,
+      0 0 40px #ff0000,
+      2px 2px 10px rgba(0, 0, 0, 0.8);
+  }
+  100% {
+    text-shadow: 
+      0 0 20px #00ff00,
+      0 0 30px #ff0000,
+      0 0 40px #ffd700,
+      0 0 50px #00ff00,
+      2px 2px 10px rgba(0, 0, 0, 0.8);
+  }
+}
+
+@keyframes subtitle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Countdown Timer */
+#flipdown {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+/* Santa Sleigh */
+.santa-sleigh {
+  position: fixed;
+  top: 15%;
+  right: -200px;
+  z-index: 60;
+  animation: santa-fly 30s linear infinite;
+}
+
+.reindeer {
+  display: inline-block;
+  font-size: 3rem;
+  animation: reindeer-bounce 0.5s ease-in-out infinite;
+}
+
+.sleigh {
+  display: inline-block;
+  position: relative;
+}
+
+.sleigh-body {
+  font-size: 3rem;
+  display: inline-block;
+}
+
+.santa {
+  position: absolute;
+  top: -20px;
+  left: 10px;
+  font-size: 2.5rem;
+  animation: santa-wave 1s ease-in-out infinite;
+}
+
+@keyframes santa-fly {
+  0% {
+    right: -200px;
+    top: 15%;
+  }
+  50% {
+    right: 110%;
+    top: 10%;
+  }
+  50.1% {
+    right: -200px;
+    top: 20%;
+  }
+  100% {
+    right: -200px;
+    top: 15%;
+  }
+}
+
+@keyframes reindeer-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes santa-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+
+
+/* Christmas Tree */
+.tree-container {
+  position: fixed;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+.christmas-tree {
+  position: relative;
+  width: 400px;
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tree-image {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+  animation: tree-sway 4s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes tree-sway {
+  0%, 100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+
+
+/* Tree Lights */
+.tree-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.light {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 15px currentColor, 0 0 25px currentColor;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
+
+
+/* Presents */
+.presents {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 50;
+}
+
+.present {
+  position: relative;
+  animation: present-bounce 2s ease-in-out infinite;
+}
+
+.present1 { animation-delay: 0s; }
+.present2 { animation-delay: 0.3s; }
+.present3 { animation-delay: 0.6s; }
+.present4 { animation-delay: 0.9s; }
+
+@keyframes present-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.present-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.present1 .present-box { background: #c41e3a; }
+.present2 .present-box { background: #9b59b6; }
+.present3 .present-box { background: #0066cc; }
+.present4 .present-box { background: #00cc66; }
+
+.present-ribbon {
+  position: absolute;
+  width: 10px;
+  height: 60px;
+  background: #ffd700;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.present-ribbon::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 10px;
+  background: #ffd700;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.present-bow {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  animation: bow-spin 4s linear infinite;
+}
+
+@keyframes bow-spin {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+
+
+
+
+/* Message */
+.message-container {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  text-align: center;
+}
+
+.celebration-message {
+  font-size: 1.8rem;
+  color: #ffd700;
+  text-shadow: 
+    0 0 10px #ffd700,
+    2px 2px 8px rgba(0, 0, 0, 0.8);
+  animation: message-pulse 2s ease-in-out infinite;
+}
+
+@keyframes message-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Twinkling Stars */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: star-twinkle-small 2s ease-in-out infinite;
+}
+
+@keyframes star-twinkle-small {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
+/* Wreaths */
+.wreath {
+  position: fixed;
+  font-size: 5rem;
+  z-index: 30;
+  animation: wreath-rotate 10s linear infinite;
+}
+
+.wreath-left {
+  top: 20%;
+  left: 5%;
+}
+
+.wreath-right {
+  top: 20%;
+  right: 5%;
+}
+
+@keyframes wreath-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2.5rem;
+  }
+  
+  .subtitle {
+    font-size: 1.3rem;
+  }
+  
+  .christmas-tree {
+    transform: scale(0.7);
+  }
+  
+  .snowman {
+    left: 5%;
+    transform: scale(0.7);
+  }
+  
+  .candles {
+    right: 5%;
+    transform: scale(0.7);
+  }
+  
+  .village {
+    padding: 0 10px;
+  }
+  
+  .house {
+    transform: scale(0.6);
+  }
+  
+  .celebration-message {
+    font-size: 1.2rem;
+    padding: 0 20px;
+  }
+  
+  .wreath {
+    font-size: 3rem;
+  }
+}
+
+/* Ground Snow */
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.9) 50%, #fff 100%);
+  z-index: 8;
+  pointer-events: none;
+}
