@@ -129,10 +129,73 @@
     <div class="wreath wreath-left">🎄</div>
     <div class="wreath wreath-right">🎄</div>
 
-    <!-- Greeting Card Modal -->
+    <!-- Memory Modal - For First Present -->
+    <div class="memory-overlay" id="memoryOverlay">
+      <div class="memory-modal" id="memoryModal">
+        
+        <div class="memory-header">
+          <h2 class="memory-title">🎄 Cùng nhìn lại 1 năm 🎄</h2>
+          <!-- <p class="memory-subtitle">Những khoảnh khắc đáng nhớ </p> -->
+        </div>
+
+        <div class="memory-content">
+          <!-- Photo Gallery -->
+          <div class="photo-gallery">
+            <!-- Corner Hearts -->
+            <div class="corner-heart corner-top-left">❤️</div>
+            <div class="corner-heart corner-top-right">❤️</div>
+            <div class="corner-heart corner-bottom-left">❤️</div>
+            <div class="corner-heart corner-bottom-right">❤️</div>
+            
+            <div class="photo-item" style="animation-delay: 0s;">
+              <div class="photo-frame">
+                <img src="./static/memory1.jpg" alt="Kỷ niệm 1" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23ddd%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22%3EẢnh 1%3C/text%3E%3C/svg%3E'">
+                <div class="photo-caption">Ảnh 1</div>
+              </div>
+            </div>
+            
+            <div class="photo-item" style="animation-delay: 0.1s;">
+              <div class="photo-frame">
+                <img src="./static/memory2.jpg" alt="Kỷ niệm 2" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23ddd%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22%3EẢnh 2%3C/text%3E%3C/svg%3E'">
+                <div class="photo-caption">Ảnh 2</div>
+              </div>
+            </div>
+            
+            <div class="photo-item" style="animation-delay: 0.2s;">
+              <div class="photo-frame">
+                <img src="./static/memory3.jpg" alt="Kỷ niệm 3" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23ddd%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22%3EẢnh 3%3C/text%3E%3C/svg%3E'">
+                <div class="photo-caption">Ảnh 3</div>
+              </div>
+            </div>
+            
+            <div class="photo-item" style="animation-delay: 0.3s;">
+              <div class="photo-frame">
+                <img src="./static/memory4.jpg" alt="Kỷ niệm 4" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23ddd%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22%3EẢnh 4%3C/text%3E%3C/svg%3E'">
+                <div class="photo-caption">Ảnh 4</div>
+              </div>
+            </div>
+            
+            <div class="photo-item" style="animation-delay: 0.4s;">
+              <div class="photo-frame">
+                <img src="./static/memory5.jpg" alt="Kỷ niệm 5" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23ddd%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22%3EẢnh 5%3C/text%3E%3C/svg%3E'">
+                <div class="photo-caption">Ảnh 5</div>
+              </div>
+            </div>
+            
+            <div class="photo-item" style="animation-delay: 0.5s;">
+              <div class="photo-frame">
+                <img src="./static/memory6.jpg" alt="Kỷ niệm 6" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23ddd%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22%3EẢnh 6%3C/text%3E%3C/svg%3E'">
+                <div class="photo-caption">Ảnh 6</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Greeting Card Modal - For Other Presents -->
     <div class="greeting-card-overlay" id="greetingCardOverlay">
       <div class="greeting-card" id="greetingCard">
-        <div class="card-close" id="cardClose">✕</div>
         <div class="card-front">
           <div class="card-decoration">🎄</div>
           <h2 class="card-title">Merry Christmas!</h2>

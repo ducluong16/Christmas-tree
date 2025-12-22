@@ -22,6 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Setup greeting card controls
   setupGreetingCard();
   
+  // Setup memory modal
+  setupMemoryModal();
+  
   // Setup present click handlers
   setupPresentClicks();
 });
@@ -106,12 +109,61 @@ function setupGreetingCard() {
   }
 }
 
+// Memory Modal Functions
+function openMemoryModal() {
+  const overlay = document.getElementById('memoryOverlay');
+  if (overlay) {
+    overlay.classList.add('active');
+  }
+}
+
+function closeMemoryModal() {
+  const overlay = document.getElementById('memoryOverlay');
+  const modal = document.getElementById('memoryModal');
+  if (overlay && modal) {
+    modal.style.animation = 'modal-close 0.5s ease-out forwards';
+    setTimeout(() => {
+      overlay.classList.remove('active');
+      modal.style.animation = '';
+    }, 500);
+  }
+}
+
+function setupMemoryModal() {
+  const closeBtn = document.getElementById('memoryClose');
+  const overlay = document.getElementById('memoryOverlay');
+  
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeMemoryModal);
+  }
+  
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) {
+        closeMemoryModal();
+      }
+    });
+  }
+}
+
 function setupPresentClicks() {
   const presents = document.querySelectorAll('.present');
-  presents.forEach(present => {
-    present.style.cursor = 'pointer';
-    present.addEventListener('click', function() {
-      openGreetingCard();
+  
+  // First present (red box) opens memory modal
+  if (presents[0]) {
+    presents[0].style.cursor = 'pointer';
+    presents[0].addEventListener('click', function() {
+      openMemoryModal();
     });
+  }
+  
+  // Other presents open greeting card
+  presents.forEach((present, index) => {
+    if (index > 0) {
+      present.style.cursor = 'pointer';
+      present.addEventListener('click', function() {
+        openGreetingCard();
+      });
+    }
   });
 }
