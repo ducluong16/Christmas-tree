@@ -8,6 +8,9 @@ const nextChristmasDate = (currentTime) => {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Show loading screen and simulate loading
+  simulateLoading();
+  
   // Setup countdown to Christmas
   let nextChristmas = nextChristmasDate(new Date()).getTime() / 1000;
 
@@ -28,6 +31,91 @@ document.addEventListener("DOMContentLoaded", () => {
   // Setup present click handlers
   setupPresentClicks();
 });
+
+// Loading screen simulation
+function simulateLoading() {
+  const loadingScreen = document.getElementById('loadingScreen');
+  const progressBar = document.getElementById('progressBar');
+  
+  // Simulate loading progress
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += Math.random() * 15;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      
+      // Wait a bit then hide loading screen
+      setTimeout(() => {
+        loadingScreen.classList.add('fade-out');
+        
+        // Create entrance particle effect
+        createEntranceParticles();
+        
+        // Remove loading screen from DOM after animation
+        setTimeout(() => {
+          loadingScreen.remove();
+        }, 800);
+      }, 500);
+    }
+    progressBar.style.width = progress + '%';
+  }, 150);
+}
+
+// Create magical entrance particles
+function createEntranceParticles() {
+  const particleCount = 50;
+  const colors = ['#ff0000', '#00ff00', '#ffd700', '#ffffff', '#ff69b4'];
+  
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    const size = Math.random() * 30 + 10;
+    const startX = Math.random() * window.innerWidth;
+    const startY = Math.random() * window.innerHeight;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const duration = Math.random() * 2 + 1;
+    
+    particle.style.cssText = `
+      position: fixed;
+      left: ${startX}px;
+      top: ${startY}px;
+      width: ${size}px;
+      height: ${size}px;
+      background: ${color};
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      box-shadow: 0 0 ${size}px ${color};
+      animation: particle-burst ${duration}s ease-out forwards;
+    `;
+    
+    document.body.appendChild(particle);
+    
+    // Remove particle after animation
+    setTimeout(() => {
+      particle.remove();
+    }, duration * 1000);
+  }
+  
+  // Add CSS for particle animation if not exists
+  if (!document.getElementById('particle-style')) {
+    const style = document.createElement('style');
+    style.id = 'particle-style';
+    style.textContent = `
+      @keyframes particle-burst {
+        0% {
+          transform: scale(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(3) rotate(720deg);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+}
 
 function triggerChristmasCelebration() {
   // Create a massive Christmas celebration effect

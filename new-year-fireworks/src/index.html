@@ -15,6 +15,24 @@
     <script src="script.js"></script>
   </head>
   <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loading-content">
+        <div class="loading-tree">🎄</div>
+        <div class="loading-text">Merry Christmas</div>
+        <div class="loading-spinner">
+          <div class="spinner-ornament">🎁</div>
+          <div class="spinner-ornament">⭐</div>
+          <div class="spinner-ornament">❄️</div>
+          <div class="spinner-ornament">🔔</div>
+        </div>
+        <div class="loading-progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="loading-message">Loading...</div>
+      </div>
+    </div>
+
     <!-- Snowfall Background -->
     <div class="snowflakes" aria-hidden="true">
       <script>
@@ -134,7 +152,7 @@
       <div class="memory-modal" id="memoryModal">
         
         <div class="memory-header">
-          <h2 class="memory-title">🎄 Cùng nhìn lại 1 năm 🎄</h2>
+          <h2 class="memory-title">🎄 Cùng nhau nhìn lại 1 năm 🎄</h2>
           <!-- <p class="memory-subtitle">Những khoảnh khắc đáng nhớ </p> -->
         </div>
 
@@ -210,8 +228,10 @@
           <div class="card-right">
             <div class="card-message">
               <h3>🎄 Chúc Mừng Giáng Sinh 🎄</h3>
-              <p>Chúc bạn một mùa Giáng Sinh tràn ngập niềm vui, hạnh phúc và yêu thương!</p>
-              <p>Mong rằng mọi điều tốt đẹp nhất sẽ đến với bạn và gia đình trong năm mới.</p>
+              <p class="greeting-to">Gửi</p>
+              <div class="blank-line"></div>
+              <div class="blank-line"></div>
+              <div class="blank-line"></div>
               <p class="signature">💝 Với tình yêu thương 💝</p>
             </div>
           </div>
